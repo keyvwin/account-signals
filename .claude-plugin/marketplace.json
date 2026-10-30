@@ -1,0 +1,17 @@
+{
+  "name": "account-signals",
+  "owner": {
+    "name": "b2bsearch"
+  },
+  "metadata": {
+    "description": "Account-based marketing signals for your target accounts: new hires and job change alerts, champion tracking (where people who left your customers work now), lookalike companies, company email format, firmographics and decision makers by domain. Pay per row on Apify; misses are free.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "account-signals",
+      "source": "./",
+      "description": "Account-based marketing signals for your target accounts: new hires and job change alerts, champion tracking (where people who left your customers work now), lookalike companies, company email format, firmographics and decision makers by domain. Pay per row on Apify; misses are free."
+    }
+  ]
+}

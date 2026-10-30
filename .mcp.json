@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "account-signals": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,fetch-actor-details,b2bsearch/new-hires-finder,b2bsearch/former-employees-finder,b2bsearch/lookalike-company-finder,b2bsearch/company-email-format-finder,b2bsearch/domain-to-company,b2bsearch/company-employees,b2bsearch/domain-to-decision-makers&client=account-signals"
+    }
+  }
+}
