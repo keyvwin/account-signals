@@ -21,8 +21,31 @@ Apify's hosted MCP server; you pay per row delivered and misses are free.
 | Founders, C-level, VPs and directors, with the email that reaches them | `domain-to-decision-makers` |
 | Any other [b2bsearch Actor](https://apify.com/b2bsearch) by id | `call-actor` |
 
-Six skills teach the agent the method: pick the tool, state the cost before the run,
+Seven skills teach the agent the method: pick the tool, state the cost before the run,
 read the free status rows, set up weekly checks. See [skills/](skills/).
+
+<!-- recipes:start -->
+## Commands and ready-made tasks
+
+Type `/` in Cursor or Claude Code (Claude Code shows them with the plugin prefix, such as
+`/account-signals:new-hires`). Each command runs the free count or preview first, says the
+most the run can cost, waits for your yes and then runs with a spend cap.
+
+| Command | What it does |
+|---|---|
+| `/new-hires` | Find new senior hires at your target accounts by company domain, with the start month, new title and the company and title they came from: a job change signal for outbound. |
+| `/champion-moves` | Find your champions who moved. |
+| `/decision-makers` | Find the decision makers at a list of companies by website domain, ranked per company (founder and CEO first, or the leaders of one function such as marketing, engineering or sales), with an email that reaches them today where one is on record. |
+
+The `ready-made-tasks` skill holds 4 tested inputs, each a public Apify task page:
+
+- [21. New senior hires at your target accounts](https://apify.com/b2bsearch/new-hires-finder/examples/new-hires-at-target-accounts)
+- [22. Former employees and where they are now](https://apify.com/b2bsearch/former-employees-finder/examples/former-employees-of-a-company)
+- [26. Companies like your best customers](https://apify.com/b2bsearch/lookalike-company-finder/examples/companies-similar-to-your-best-customers)
+- [29. Where do your customer contacts work now](https://apify.com/b2bsearch/profile-lookup/examples/where-do-my-contacts-work-now)
+
+Generated from [recipes/tasks.json](https://github.com/b2bsearch/b2bsearch-plugin/blob/main/recipes/tasks.json).
+<!-- recipes:end -->
 
 ## Install
 

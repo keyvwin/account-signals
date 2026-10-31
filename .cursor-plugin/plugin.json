@@ -1,7 +1,7 @@
 {
   "name": "account-signals",
   "displayName": "Account Signals",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Account-based marketing signals for your target accounts: new hires and job change alerts, champion tracking (where people who left your customers work now), lookalike companies, company email format, firmographics and decision makers by domain. Pay per row on Apify; misses are free.",
   "author": {
     "name": "b2bsearch",
@@ -37,5 +37,6 @@
     "grok-bot"
   ],
   "skills": "./skills/",
+  "commands": "./commands/",
   "mcpServers": "./mcp.json"
 }
