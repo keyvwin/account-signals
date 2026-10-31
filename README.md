@@ -19,7 +19,6 @@ Apify's hosted MCP server; you pay per row delivered and misses are free.
 | Firmographics: headcount, industry, HQ, founding year, last funding round | `domain-to-company` |
 | The roster, by seniority or title words; profiles and contacts on request | `company-employees` |
 | Founders, C-level, VPs and directors, with the email that reaches them | `domain-to-decision-makers` |
-| Any other [b2bsearch Actor](https://apify.com/b2bsearch) by id | `call-actor` |
 
 Seven skills teach the agent the method: pick the tool, state the cost before the run,
 read the free status rows, set up weekly checks. See [skills/](skills/).
@@ -39,12 +38,8 @@ most the run can cost, waits for your yes and then runs with a spend cap.
 
 The `ready-made-tasks` skill holds 4 tested inputs, each a public Apify task page:
 
-- [21. New senior hires at your target accounts](https://apify.com/b2bsearch/new-hires-finder/examples/new-hires-at-target-accounts)
-- [22. Former employees and where they are now](https://apify.com/b2bsearch/former-employees-finder/examples/former-employees-of-a-company)
-- [26. Companies like your best customers](https://apify.com/b2bsearch/lookalike-company-finder/examples/companies-similar-to-your-best-customers)
-- [29. Where do your customer contacts work now](https://apify.com/b2bsearch/profile-lookup/examples/where-do-my-contacts-work-now)
 
-Generated from [recipes/tasks.json](https://github.com/b2bsearch/b2bsearch-plugin/blob/main/recipes/tasks.json).
+Generated from [recipes/tasks.json](https://github.com/keyvwin/b2bsearch-plugin/blob/main/recipes/tasks.json).
 <!-- recipes:end -->
 
 ## Install
@@ -59,7 +54,7 @@ browser opens the Apify sign-in.
 ### Claude Code
 
 ```bash
-claude plugin marketplace add b2bsearch/account-signals
+claude plugin marketplace add keyvwin/account-signals
 claude plugin install account-signals@account-signals
 ```
 
@@ -132,12 +127,12 @@ Maintained by the author of the b2bsearch Actors on Apify; no referral parameter
 
 Same data and the same Apify account, split by job:
 
-- [Full ICP Search](https://github.com/b2bsearch/full-icp-search): size an ideal customer profile for free, then people, leads, decision makers, companies and job postings
-- [Contact Finder](https://github.com/b2bsearch/contact-finder): emails and phone numbers for people you already have, reverse email lookup, bulk enrichment
-- [B2B Leads Finder](https://github.com/b2bsearch/b2b-leads-finder): lead lists with emails and phones, saved-search import, weekly top-ups
-- [Hiring Signals](https://github.com/b2bsearch/hiring-signals): who is hiring for a role, postings that mention a technology, decision makers at hiring companies
+- [Full ICP Search](https://github.com/keyvwin/full-icp-search): size an ideal customer profile for free, then people, leads, decision makers, companies and job postings
+- [Contact Finder](https://github.com/keyvwin/contact-finder): emails and phone numbers for people you already have, reverse email lookup, bulk enrichment
+- [B2B Leads Finder](https://github.com/keyvwin/b2b-leads-finder): lead lists with emails and phones, saved-search import, weekly top-ups
+- [Hiring Signals](https://github.com/keyvwin/hiring-signals): who is hiring for a role, postings that mention a technology, decision makers at hiring companies
 
-All of them install from one Claude Code marketplace: `claude plugin marketplace add b2bsearch/b2bsearch-plugin`.
+All of them install from one Claude Code marketplace: `claude plugin marketplace add keyvwin/b2bsearch-plugin`.
 
 ## License
 
