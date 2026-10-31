@@ -4,8 +4,10 @@
   "version": "1.1.0",
   "description": "Account-based marketing signals for your target accounts: new hires and job change alerts, champion tracking (where people who left your customers work now), lookalike companies, company email format, firmographics and decision makers by domain. Pay per row on Apify; misses are free.",
   "author": {
-    "name": "b2bsearch"
+    "name": "b2bsearch",
+    "url": "https://apify.com/b2bsearch"
   },
+  "homepage": "https://apify.com/b2bsearch",
   "repository": "https://github.com/keyvwin/account-signals",
   "license": "MIT",
   "logo": "assets/logo.png",
