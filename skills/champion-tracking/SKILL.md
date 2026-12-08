@@ -48,9 +48,9 @@ lists the people who left a company and says where each of them works now.
 
 ## Price
 
-$0.10 per page of up to 50 distinct people, counted per company: 120 people from one
-company are three pages ($0.30), a company with 8 former employees is one page ($0.10).
-About $2 per 1,000 people. Free: the preview, a company where nobody matched
+$0.10 per page of up to 50 distinct people, counted per company ($0.09 on Scale, $0.08
+on Business and up): 120 people from one company are three pages ($0.30), a company with
+8 former employees is one page ($0.10). About $2 per 1,000 people. Free: the preview, a company where nobody matched
 (`no_results`), `unresolved_domain`, `ambiguous`, `domain_too_broad`, `invalid`.
 Ceiling: `domains × ceil(maxResults ÷ 50) × $0.10`; ten customers at 100 each is at
 most $2.
@@ -59,7 +59,8 @@ most $2.
 
 Give back: `formerCompany`, `fullName`, `currentTitle`, `currentSeniority`,
 `currentCompany`, `currentCompanyDomain`, `currentRoleStartYear`, `location`, the
-profile URL, `hasWorkEmail`.
+profile URL, `hasWorkEmail`. Each row also carries the current employer card, the
+person's connections, first job year and languages, at no extra cost.
 
 Not on the row: the title the person held at the former company and the dates they
 worked there. `currentRoleStartYear` is the closest thing to a leaving date. The data
@@ -76,8 +77,8 @@ confirmed.
 - **The new account**: `b2bsearch--domain-to-company` on the `currentCompanyDomain`
   values for headcount, industry and funding (see account-research).
 - **The person's email**: their profile URL to `b2bsearch/linkedin-email-finder` through
-  `call-actor`: $8 per 1,000 with an address at the current employer, $3 when only older
-  company addresses exist, nothing on record free.
+  `call-actor`: $10 per 1,000 emails found ($9 on Scale, $8 on Business and up); a profile
+  with no email is free.
 
 ## Troubleshooting
 

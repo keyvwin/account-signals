@@ -5,6 +5,11 @@ description: Find how a company writes its work email addresses (first.last@, fl
 
 # Company email format
 
+Deprecated: `b2bsearch--company-email-format-finder` is no longer developed. It still
+runs and is priced as below, but `b2bsearch/work-email-finder` through `call-actor` is
+the current Actor ($8 per 1,000 names that produce candidates, $7.20 on Scale, $6.40 on
+Business and up). Prefer it for a named person; use this one for a pattern per domain.
+
 `b2bsearch--company-email-format-finder` reads a sample of a company's current staff,
 keeps the addresses on record that sit on its domain, and counts which name-based format
 each one follows. The format most people fit is the answer, with the count behind it.
@@ -50,8 +55,8 @@ the user to see; never try to unmask them.
 
 | Status | Next step |
 |---|---|
-| `found`, agreement ≥ 0.8 | build addresses from names with the pattern, or pass `full_name` + `domain` as `lookups` to `b2bsearch/work-email-finder` through `call-actor` for ranked candidates ($8 per 1,000 names with candidates; `verifyTopCandidate: true` adds $6 per 1,000 checks) |
-| `found` below 0.8, or `weak_evidence` | do not build addresses blind; for the people who matter use `b2bsearch/linkedin-email-finder` with profile URLs (addresses on record: $8 per 1,000 at the current employer, $3 when only older company addresses exist) or `b2bsearch--domain-to-decision-makers`, which carries the email on the row |
+| `found`, agreement ≥ 0.8 | build addresses from names with the pattern, or pass `full_name` + `domain` as `lookups` to `b2bsearch/work-email-finder` through `call-actor` for ranked candidates ($8 per 1,000 names with candidates, $7.20 on Scale, $6.40 on Business and up; `verifyTopCandidate: true` adds $6 per 1,000 checks, $5.40 and $4.80) |
+| `found` below 0.8, or `weak_evidence` | do not build addresses blind; for the people who matter use `b2bsearch/linkedin-email-finder` with profile URLs ($10 per 1,000 emails found, $9 on Scale, $8 on Business and up; no email, no charge) or `b2bsearch--domain-to-decision-makers`, which carries the email on the row ($4.80 per 1,000 emails on top of $3.20 per 1,000 people) |
 | `no_pattern`, `no_addresses` | the data cannot vouch for this domain; say so, nothing was charged |
 | `no_staff` | the company record may list another domain (`brand.com` vs `brand-group.com`); try that one |
 | `domain_too_broad` | a hosting or platform domain shared by many companies; ask for the company's own domain |

@@ -39,26 +39,55 @@ Other b2bsearch Actors run through `call-actor` with `actor` set to the id and `
 as the Actor expects; `fetch-actor-details` returns the input schema and price when a
 field is unclear. The ones these skills chain to: `b2bsearch/linkedin-email-finder`
 (email for a profile URL) and `b2bsearch/work-email-finder` (work email for a name and
-a domain). `callOptions.maxTotalChargeUsd` on `call-actor` is a hard spend cap.
+a domain). `company-email-format-finder` is deprecated: it still runs, but
+`b2bsearch/work-email-finder` through `call-actor` is the current Actor. `callOptions.maxTotalChargeUsd` on `call-actor` is a hard spend cap.
 
 ## 3. Cost before the run
 
 Write the input down, compute the ceiling, say it in one sentence. Wait for a yes when
 it is above $5.
 
-| Tool | Ceiling |
+| Tool | Ceiling on the Free and Starter plans |
 |---|---|
-| new-hires-finder | `min(maxResults, domains × maxPerCompany)` × $0.0032 |
+| new-hires-finder | `min(maxResults, domains × maxPerCompany)` × $0.0032, plus $0.0036 per email found (`includeEmails`, on unless turned off) |
 | former-employees-finder | run `previewOnly: true` first (free); then `domains × ceil(maxResults ÷ 50)` × $0.10 |
 | lookalike-company-finder | `seeds × maxPerSeed` × $0.0015 |
-| company-email-format-finder | `domains` × $0.02 |
-| domain-to-company | `domains` × $0.0055 |
-| company-employees | `maxRows` × $0.0015 roster, $0.0032 profile, $0.008 contacts (from 8 Nov 2026: $0.00225, $0.006, $0.009) |
-| domain-to-decision-makers | `domains × maxPerCompany` × $0.0032 |
+| company-email-format-finder | `domains` × $0.02 (deprecated) |
+| domain-to-company | `domains` × $0.0065 |
+| company-employees | `maxRows` × $0.00225 roster, $0.006 profile, $0.009 contacts; with contacts, a phone adds $0.01 and social links $0.003 |
+| domain-to-decision-makers | `domains × maxPerCompany` × $0.0032, plus $0.0048 per email found (`includeEmails`) |
 
-Prices are the Free-plan prices on the Store on 2026-10-30; `domain-to-company` and
-`company-employees` cost 10–20% less on larger Apify plans. Each run also has an Actor
-start fee of $0.0002. The tool description's price applies if it differs.
+Per 1,000 on Free / Starter / Scale / Business and up: lookalikes $1.50 / $1.50 /
+$1.35 / $1.20; companies found $6.50 / $6.50 / $5.50 / $4.40; email on a decision
+maker $4.80 / $4.80 / $4.30 / $3.80. The former-employees page is $0.10, $0.09 on Scale,
+$0.08 on Business and up. `company-employees` per 1,000 (Free and Starter / Scale /
+Business and up): roster $2.25 / $1.85 / $1.10, profile $6 / $4.50 / $3, contacts $9 /
+$7.50 / $6. New hires, people found by `domain-to-decision-makers` and the new-hire
+email cost the same on every plan. Each run also has an Actor start fee of $0.0002.
+The tool description's price applies if it differs.
+
+### Request or run
+
+`b2bsearch--domain-to-decision-makers` can answer in one HTTP request instead of
+starting a run. The tool's own schema says which it is. A request tool takes `method`,
+`path` and `body`. A run tool takes the Actor's input fields directly, with `waitSecs`:
+treat it like every other tool here, the caps below do not apply to it.
+
+A request returns the rows in the response as `{ items, summary }`, with no dataset,
+and is capped at 10 domains and 25 people per domain (250 at most). Call it with
+`method: "POST"`, `path: "/"` and the Actor's input fields as `body`. Use `call-actor`
+with `b2bsearch/domain-to-decision-makers` and the same input for a longer list, a
+repeat search, or anything that needs a dataset. A request differs from a run:
+
+- A `maxPerCompany` above the cap is lowered to it without an error. Read
+  `summary.found` and never assume the list is as long as you asked for.
+- More than 10 domains is refused with an error and nothing is charged.
+- An account may have two requests open at a time (one on the Free plan); more get a
+  429 with a `Retry-After`. Send one request per list; a list too long for one request
+  is one `call-actor` run, not a loop of requests.
+- It has no `callOptions.maxTotalChargeUsd`: its spend is capped by the numbers above.
+
+The other tools here, and `call-actor`, start a run as described next.
 
 ## 4. How a run comes back
 

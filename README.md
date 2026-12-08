@@ -93,17 +93,17 @@ Bearer <apify token>` header works where OAuth is not available.
 
 ## Pricing and the Free plan
 
-Per row delivered, Free-plan prices on the Apify Store on 2026-10-30:
+Per row delivered, Apify Store prices on 2026-12-09, Free plan unless a plan is named:
 
 | Tool | Price | Free |
 |---|---|---|
-| `new-hires-finder` | $3.20 per 1,000 new hires | companies with nobody new |
-| `former-employees-finder` | $0.10 per page of up to 50 people per company (about $2 per 1,000) | the count preview, empty results |
-| `lookalike-company-finder` | $1.50 per 1,000 lookalikes | the seed, duplicates, unresolved seeds |
-| `company-email-format-finder` | $0.02 per domain with a confirmed pattern | weak and unknown domains |
-| `domain-to-company` | $5.50 per 1,000 companies found | unresolved and ambiguous domains |
-| `company-employees` | $1.50 roster, $3.20 profile, $8 with contacts, per 1,000 ($2.25, $6, $9 from 8 Nov 2026) | unresolved domains, skipped rows |
-| `domain-to-decision-makers` | $3.20 per 1,000 people, email included | domains with nobody found |
+| `new-hires-finder` | $3.20 per 1,000 new hires, plus $3.60 per 1,000 emails found (`includeEmails`) | companies with nobody new |
+| `former-employees-finder` | $0.10 per page of up to 50 people per company, about $2 per 1,000 ($0.09 Scale, $0.08 Business and up) | the count preview, empty results |
+| `lookalike-company-finder` | $1.50 per 1,000 lookalikes ($1.35 Scale, $1.20 Business and up) | the seed, duplicates, unresolved seeds |
+| `company-email-format-finder` (deprecated, use `work-email-finder`) | $0.02 per domain with a confirmed pattern | weak and unknown domains |
+| `domain-to-company` | $6.50 per 1,000 companies found ($5.50 Scale, $4.40 Business and up) | unresolved and ambiguous domains |
+| `company-employees` | $2.25 roster, $6 profile, $9 with contacts ($1.85, $4.50, $7.50 Scale; $1.10, $3, $6 Business and up); with contacts, phone +$10 and social links +$3 | unresolved domains, skipped rows |
+| `domain-to-decision-makers` | $3.20 per 1,000 people, plus $4.80 per 1,000 emails found ($4.30 Scale, $3.80 Business and up) | domains with nobody found |
 
 Each run also has an Actor start fee of $0.0002. The tool description's price applies
 if it differs. On the Free Apify plan each Actor gives an account 500 rows a month

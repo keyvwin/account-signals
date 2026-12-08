@@ -23,7 +23,8 @@ and people second.
   seed has fewer than 10 employees on record.
 - `countries`: look in these countries instead, two-letter codes, up to 10.
 
-Price: $0.0015 per lookalike ($1.50 per 1,000). Free: the seed itself, duplicate records
+Price: $1.50 per 1,000 lookalikes on the Free and Starter plans, $1.35 on Scale, $1.20
+on Business and up. Free: the seed itself, duplicate records
 of one company under a seed, `seed_not_found`, `ambiguous`, `seed_without_industry`,
 `no_lookalikes`, `invalid`. Ceiling: `seeds × maxPerSeed × $0.0015`; 50 seeds at the
 default 25 cost at most $1.88.
@@ -55,8 +56,10 @@ returned the same company), and state the second ceiling before running.
 - `titleKeywords`: keep titles containing any of these words (`sales`, `marketing`);
   C-level acronyms match as whole words.
 
-Price: $0.0032 per person ($3.20 per 1,000), the email included. Ceiling:
-`domains × maxPerCompany × $0.0032`. Each row: `fullName`, `jobTitle`, `seniority`,
+Price: $3.20 per 1,000 people found, plus $4.80 per 1,000 people delivered with an
+email ($4.30 on Scale, $3.80 on Business and up); `includeEmails: false` returns rows
+without emails and without that charge. Ceiling on Free and Starter, every person with
+an email: `domains × maxPerCompany × $0.008`. Each row: `fullName`, `jobTitle`, `seniority`,
 profile URL, `location`, `email` with `emailType` (`work` on the company's domain, else
 `personal`), `_rank`. Domains with nobody found are free rows.
 

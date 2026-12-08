@@ -25,8 +25,16 @@ domains into those people, with the employer each one came from on the same row.
   resolve to the company that owns them.
 - `sinceMonths`: how far back a start date counts as new (default 6, 1–36). `since`
   (`2026-04` or `2026-04-15`) sets an exact month instead and wins when both are set.
-- `seniority`: `cxo`, `vp`, `director`, `manager`, `founder`, `other`. Empty means
-  everyone.
+- `seniority`: `cxo`, `vp`, `director`, `manager`, `founder`, `other`, and the title-tag
+  levels `owner`, `head`, `partner`, `senior`, `entry`, `intern`. With any of the six
+  tag levels chosen, every chosen level is matched by title tags and `other` cannot be
+  added. Empty means everyone.
+- `departments`: the function the person works in, read from the job title (for
+  example `sales`, `engineering`, `marketing`, `finance`, `hr`). Combines with
+  `seniority` and `jobTitles`; any chosen department matches.
+- `includeEmails` (default on): adds the person's email, found at the new employer,
+  else a personal one, never at the employer they left. Off removes the email and its
+  charge.
 - `jobTitles`: keep titles containing any of these words (3–64 characters each, up to
   10).
 - `countries`: two-letter codes for where the new hires live.
@@ -35,12 +43,14 @@ domains into those people, with the employer each one came from on the same row.
 
 ## Price
 
-$0.0032 per new hire delivered ($3.20 per 1,000). Free: a company with nobody new in
+$3.20 per 1,000 new hires delivered, plus $3.60 per 1,000 emails found (same on every
+plan); a new hire without an email costs nothing extra. Free: a company with nobody new in
 the window (`no_results`), people over the per-company cap (`skipped_per_company`), a
 person whose position here is older than the window (`outside_window`), a person whose
 record now lists another employer (`left_already`), an unknown domain or an invalid
-entry. Ceiling: `min(maxResults, domains × maxPerCompany) × $0.0032`; 50 companies at
-the defaults cost at most $0.64.
+entry. Ceiling: `min(maxResults, domains × maxPerCompany) × $0.0032`, plus $0.0036 per
+email found; 50 companies at the defaults cost at most $0.64 without emails and $1.36
+when every new hire has one.
 
 ## What to expect
 
@@ -58,7 +68,10 @@ Give back, in this order: `companyName`, `fullName`, `jobTitle`, `seniority`,
 profile URL, `hasWorkEmail`. `_detail` is `profile` when the previous role could be read
 and `row` when it could not. A promotion inside the same company is not a "came from".
 
-No emails or phones on the row; `hasWorkEmail` and `hasPersonalEmail` are flags only.
+With `includeEmails` on, `email` and `emailType` (`work` or `personal`) are on the row;
+without it, `hasWorkEmail` and `hasPersonalEmail` are flags only. No phones. The row
+also carries the career card (`experience`, `education`, `certifications`, `skills`,
+`about`) at no extra cost.
 
 ## Turning rows into signals
 
@@ -66,10 +79,9 @@ No emails or phones on the row; `hasWorkEmail` and `hasPersonalEmail` are flags 
   gives you. Say "unclear" when names differ only loosely (a subsidiary, a rebrand).
 - **Buyer-persona alerts**: keep `seniority` to `cxo`, `vp`, `director` and the title
   words the user sells to.
-- **Contacts for the hires the user picked**: pass their profile URLs to
-  `b2bsearch/linkedin-email-finder` through `call-actor` (`profileUrls`, up to 1,000).
-  $8 per 1,000 profiles with an address at the current employer, $3 when only older
-  company addresses are on record (labelled `work_other`), nothing on record is free.
+- **A phone for the hires the user picked**: pass their profile URLs to
+  `b2bsearch/linkedin-to-phone` through `call-actor` (`profileUrls`): $18 per 1,000
+  direct numbers found ($16 on Scale, $14 on Business and up); a miss is free.
   State that cost as a separate line before running it.
 
 ## Troubleshooting
