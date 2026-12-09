@@ -15,7 +15,7 @@ Apify's hosted MCP server; you pay per row delivered and misses are free.
 | New hires and job changes at your accounts, with the previous employer | `new-hires-finder` |
 | Champion tracking: where people who left a company work now | `former-employees-finder` |
 | Lookalike companies from seed domains, with the criteria matched | `lookalike-company-finder` |
-| A company's work email format, and ranked address candidates for a named person | `work-email-finder` through `call-actor`, with `domain-to-decision-makers` for the pattern |
+| A company's work email format, and ranked address candidates for a named person | `work-email-finder`, with `domain-to-decision-makers` for the pattern |
 | Firmographics: headcount, industry, HQ, founding year, last funding round | `domain-to-company` |
 | The roster, by seniority or title words; profiles and contacts on request | `company-employees` |
 | Founders, C-level, VPs and directors, with the email that reaches them | `domain-to-decision-makers` |
@@ -71,7 +71,7 @@ on stripe.com for the last 6 months".
 Apify's hosted MCP server with the account-signals tools pre-selected:
 
 ```
-https://mcp.apify.com/?tools=call-actor,fetch-actor-details,b2bsearch/new-hires-finder,b2bsearch/former-employees-finder,b2bsearch/lookalike-company-finder,b2bsearch/company-email-format-finder,b2bsearch/domain-to-company,b2bsearch/company-employees,b2bsearch/domain-to-decision-makers&client=account-signals
+https://mcp.apify.com/?tools=call-actor,fetch-actor-details,b2bsearch/new-hires-finder,b2bsearch/former-employees-finder,b2bsearch/lookalike-company-finder,b2bsearch/work-email-finder,b2bsearch/domain-to-company,b2bsearch/company-employees,b2bsearch/domain-to-decision-makers&client=account-signals
 ```
 
 Streamable HTTP, OAuth 2.1 with dynamic client registration; an `Authorization:
@@ -100,7 +100,7 @@ Per row delivered, Apify Store prices on 2026-12-09, Free plan unless a plan is 
 | `new-hires-finder` | $3.20 per 1,000 new hires, plus $3.60 per 1,000 emails found (`includeEmails`) | companies with nobody new |
 | `former-employees-finder` | $0.10 per page of up to 50 people per company, about $2 per 1,000 ($0.09 Scale, $0.08 Business and up) | the count preview, empty results |
 | `lookalike-company-finder` | $1.50 per 1,000 lookalikes ($1.35 Scale, $1.20 Business and up) | the seed, duplicates, unresolved seeds |
-| `work-email-finder` (through `call-actor`; replaces the deprecated `company-email-format-finder`) | $8 per 1,000 names with email candidates ($7.20 Scale, $6.40 Business and up); optional check of the top candidate $6 ($5.40, $4.80) | names with no candidates |
+| `work-email-finder` (replaces the deprecated `company-email-format-finder`) | $8 per 1,000 names with email candidates ($7.20 Scale, $6.40 Business and up); optional check of the top candidate $6 ($5.40, $4.80) | names with no candidates |
 | `domain-to-company` | $6.50 per 1,000 companies found ($5.50 Scale, $4.40 Business and up) | unresolved and ambiguous domains |
 | `company-employees` | $2.25 roster, $6 profile, $9 with contacts ($1.85, $4.50, $7.50 Scale; $1.10, $3, $6 Business and up); with contacts, phone +$10 and social links +$3 | unresolved domains, skipped rows |
 | `domain-to-decision-makers` | $3.20 per 1,000 people, plus $4.80 per 1,000 emails found ($4.30 Scale, $3.80 Business and up) | domains with nobody found |
