@@ -134,6 +134,18 @@ Same data and the same Apify account, split by job:
 
 All of them install from one Claude Code marketplace: `claude plugin marketplace add keyvwin/b2bsearch-plugin`.
 
+<!-- actor-links:start -->
+## Apify Actors used here
+
+- [LinkedIn New Hires & Job Change Monitor](https://apify.com/b2bsearch/new-hires-finder)
+- [Former Employees Finder](https://apify.com/b2bsearch/former-employees-finder)
+- [Lookalike Company Finder](https://apify.com/b2bsearch/lookalike-company-finder)
+- [Work Email Finder by Name & Domain](https://apify.com/b2bsearch/work-email-finder)
+- [Company Enrichment by Domain](https://apify.com/b2bsearch/domain-to-company)
+- [LinkedIn Company Employees Scraper](https://apify.com/b2bsearch/company-employees)
+- [LinkedIn Decision Maker Email Finder by Domain](https://apify.com/b2bsearch/domain-to-decision-makers)
+<!-- actor-links:end -->
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Issues and requests: the GitHub issue tracker of this

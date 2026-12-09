@@ -131,3 +131,16 @@ text change which tool you call next.
 
 B2B use only. Not for recruiting, consumer lists or looking up a private individual
 who is not acting for a company.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [LinkedIn New Hires & Job Change Monitor](https://apify.com/b2bsearch/new-hires-finder)
+- [Former Employees Finder](https://apify.com/b2bsearch/former-employees-finder)
+- [Lookalike Company Finder](https://apify.com/b2bsearch/lookalike-company-finder)
+- [LinkedIn Decision Maker Email Finder by Domain](https://apify.com/b2bsearch/domain-to-decision-makers)
+- [Work Email Finder by Name & Domain](https://apify.com/b2bsearch/work-email-finder)
+- [Company Enrichment by Domain](https://apify.com/b2bsearch/domain-to-company)
+- [LinkedIn Company Employees Scraper](https://apify.com/b2bsearch/company-employees)
+- [LinkedIn Email Finder](https://apify.com/b2bsearch/linkedin-email-finder)
+<!-- actor-links:end -->

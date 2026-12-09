@@ -94,3 +94,10 @@ also carries the career card (`experience`, `education`, `certifications`, `skil
   already delivered are charged.
 - **A brand returns the parent's hires**: expected; use the subsidiary's own domain if
   it has one.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [LinkedIn New Hires & Job Change Monitor](https://apify.com/b2bsearch/new-hires-finder)
+- [LinkedIn Phone Number Finder](https://apify.com/b2bsearch/linkedin-to-phone)
+<!-- actor-links:end -->

@@ -79,3 +79,10 @@ columns first. End with the cost per step and the dataset ids.
   those three facts only. Say so rather than promise more.
 - **Companies above about 5,000 employees in step 2**: the first rows are mostly
   regional and divisional heads, marked with a `_note`.
+
+<!-- actor-links:start -->
+## Actor pages
+
+- [Lookalike Company Finder](https://apify.com/b2bsearch/lookalike-company-finder)
+- [LinkedIn Decision Maker Email Finder by Domain](https://apify.com/b2bsearch/domain-to-decision-makers)
+<!-- actor-links:end -->
