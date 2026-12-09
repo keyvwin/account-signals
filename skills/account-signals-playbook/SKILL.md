@@ -30,7 +30,7 @@ tracking a named private individual rather than an account. If the ask is ambigu
 | Who joined these companies recently, at what level, from which employer | `b2bsearch--new-hires-finder` | new-hires-signal |
 | Where people who left these companies work now | `b2bsearch--former-employees-finder` | champion-tracking |
 | Companies similar to these seed companies | `b2bsearch--lookalike-company-finder` | lookalike-accounts |
-| How a company writes its work email addresses | `b2bsearch--company-email-format-finder` | company-email-format |
+| How a company writes its work email addresses; a named person's address | `b2bsearch--domain-to-decision-makers` for the pattern, `b2bsearch/work-email-finder` through `call-actor` for a name | company-email-format |
 | Company card: name, headcount, industry, HQ, founding year, last funding round | `b2bsearch--domain-to-company` | account-research |
 | The staff of a company, by seniority or title words | `b2bsearch--company-employees` | account-research |
 | Founders, C-level, VPs, directors, with the email that reaches them | `b2bsearch--domain-to-decision-makers` | account-research |
@@ -39,8 +39,8 @@ Other b2bsearch Actors run through `call-actor` with `actor` set to the id and `
 as the Actor expects; `fetch-actor-details` returns the input schema and price when a
 field is unclear. The ones these skills chain to: `b2bsearch/linkedin-email-finder`
 (email for a profile URL) and `b2bsearch/work-email-finder` (work email for a name and
-a domain). `company-email-format-finder` is deprecated: it still runs, but
-`b2bsearch/work-email-finder` through `call-actor` is the current Actor. `callOptions.maxTotalChargeUsd` on `call-actor` is a hard spend cap.
+a domain). The old email-format tool is deprecated and moved to
+`b2bsearch/work-email-finder`, run through `call-actor`. `callOptions.maxTotalChargeUsd` on `call-actor` is a hard spend cap.
 
 ## 3. Cost before the run
 
@@ -52,7 +52,7 @@ it is above $5.
 | new-hires-finder | `min(maxResults, domains × maxPerCompany)` × $0.0032, plus $0.0036 per email found (`includeEmails`, on unless turned off) |
 | former-employees-finder | run `previewOnly: true` first (free); then `domains × ceil(maxResults ÷ 50)` × $0.10 |
 | lookalike-company-finder | `seeds × maxPerSeed` × $0.0015 |
-| company-email-format-finder | `domains` × $0.02 (deprecated) |
+| work-email-finder (`call-actor`) | `lookups` × $0.008, plus $0.006 per lookup with `verifyTopCandidate` |
 | domain-to-company | `domains` × $0.0065 |
 | company-employees | `maxRows` × $0.00225 roster, $0.006 profile, $0.009 contacts; with contacts, a phone adds $0.01 and social links $0.003 |
 | domain-to-decision-makers | `domains × maxPerCompany` × $0.0032, plus $0.0048 per email found (`includeEmails`) |
